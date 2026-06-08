@@ -1,0 +1,190 @@
+body {
+    margin: 0;
+    background-color: #F7F9FC;
+    font-family: Arial, sans-serif;
+    color: #243042;
+}
+
+h1 {
+    color: #243042;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 18px;
+}
+
+h2 {
+    color: #243042;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 16px;
+}
+
+h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #5D6F83;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+}
+
+h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #5D6F83;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+p {
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    color: #243042;
+}
+
+.layout-container {
+    display: grid;
+    grid-template-columns:
+        minmax(220px, 240px) 1fr minmax(220px, 240px);
+    grid-template-rows: 82px 1fr;
+    grid-template-areas:
+        "header header header"
+        "nav content ad";
+    min-height: 100vh;
+}
+
+.top-bar {
+    position: sticky;
+    top: 0;
+    grid-area: header;
+    background: #FFFFFF;
+    padding: 16px 20px;
+    color: #243042;
+    border-bottom: 1px solid #E5EAF1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.top-bar img {
+    height: 50px;
+    width: auto;
+    display: block;
+}
+
+.nav-bar {
+    grid-area: nav;
+    background: #EEF3F8;
+    padding: 20px;
+    border-right: 1px solid #E5EAF1;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+
+.dyn-content {
+    grid-area: content;
+    background: #FFFFFF;
+    padding: 20px;
+    color: #243042;
+}
+
+.ad-bar {
+    grid-area: ad;
+    background: #EEF3F8;
+    border-left: 1px solid #E5EAF1;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+
+.functional-button {
+    background-color: #4F7DF3;
+    color: white;
+    border: none;
+    padding: 9px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-transform: uppercase;
+    
+}
+
+.functional-button:hover {
+    background-color: #95b0f5;
+}
+
+.standard-button {
+    background-color: #EEF3F8;
+    border-color: #243042;
+    margin-top: 10px;
+    text-align: center;
+    text-transform: uppercase;
+    transition: 0.5s;
+    color: #243042;
+    box-shadow: 0 0 20px #eee;
+    border-radius: 10px;
+    display: block;
+    cursor: pointer;
+}
+
+.standard-button:hover {
+    background-color: #d6e8fa;
+}
+
+.positive-button {
+    background-image:
+        linear-gradient(to right, #3CA55C 0%, #037c3f 51%, #3CA55C 100%);
+    margin-top: 10px;
+    width: 100px;
+    height: 40px;
+    text-align: center;
+    text-transform: uppercase;
+    transition: 0.5s;
+    background-size: 200% auto;
+    color: white;
+    box-shadow: 0 0 20px #eee;
+    border-radius: 10px;
+    display: block;
+    border: 1px solid #164023;
+    cursor: pointer;
+}
+
+.positive-button:hover {
+    background-position: right center;
+    color: #fff;
+    text-decoration: none;
+}
+
+.positive-button:active {
+    background-image: linear-gradient(to right, #236136 0%, #013f20 51%, #266b3b 100%)
+}
+
+.negative-button {
+    background-color: #991b1b;
+    margin-top: 10px;
+    width: 100px;
+    height: 40px;
+    text-align: center;
+    text-transform: uppercase;
+    transition: 0.5s;
+    background-size: 200% auto;
+    color: white;
+    box-shadow: 0 0 20px #eee;
+    border-radius: 10px;
+    display: block;
+    border: 1px solid #440000;
+    cursor: pointer;
+}
+
+.negative-button:hover {
+    background-color: #e05555;
+}
+
+.negative-button:active {
+    background-color: #6b1212;
+}

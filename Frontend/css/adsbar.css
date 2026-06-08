@@ -1,0 +1,13 @@
+
+
+.ads-container {
+    position: sticky;
+    top: 100px;
+}
+
+.ads-container img {
+    width: 100%;
+    cursor: pointer;
+    padding-bottom: 10px;
+}
+

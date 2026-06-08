@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <title>Wigells Biluthyrning</title>
+    <link rel="icon" type="image/x-icon" href="/Frontend/assets/logos/KoncernLogga.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/Frontend/css/main.css">
+    <link rel="stylesheet" href="/Frontend/css/login.css">
+    <link rel="stylesheet" href="/Frontend/css/adsbar.css">
+    <link rel="stylesheet" href="/Frontend/css/rental.css">
+    <link rel="stylesheet" href="/Frontend/css/navbar.css">
+    <link rel="stylesheet" href="/Frontend/css/myPages.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <div class="modal-overlay hidden" id="registerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Skapa konto</h2>
+                <button class="close-btn" id="closeModalBtn">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <label for="newEmailInput" class="register-label">Email</label>
+                <input id="newEmailInput" type="email" placeholder="Ange email...">
+
+                <label for="newUsernameInput" class="register-label">Användarnamn</label>
+                <input id="newUsernameInput" type="text" placeholder="Ange ett användarnamn...">
+
+                <label for="newPasswordInput" class="register-label">Lösenord</label>
+                <input id="newPasswordInput" type="password" placeholder="Ange ett lösenord...">
+
+                <label for="newFirstNameInput" class="register-label">Förnamn</label>
+                <input id="newFirstNameInput" type="text" placeholder="Ange ett förnamn...">
+
+                <label for="newLastNameInput" class="register-label">Efternamn</label>
+                <input id="newLastNameInput" type="text" placeholder="Ange ett efternamn...">
+
+                <label for="newPhoneNumInput" class="register-label">Telefon nr</label>
+                <input id="newPhoneNumInput" type="text" placeholder="Ange ett telefonnummer...">
+
+                <button class="login-btn" id="createAccountBtn">
+                    Skapa konto <i class="bi bi-box-arrow-in-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="layout-container">
+        <header class="top-bar">
+            <img src="/Frontend/assets/logos/KoncernLogga.png" id="top-logo" alt="Bild på wigellkoncernens logotyp.">
+
+        </header>
+
+        <div class="nav-bar">
+            <div class="nav-container">
+                <div class="login-container" id="loginContainer">
+                    <div class="message-panel"></div>
+                    <div class="login-credentials-container">
+                        <h2><i class="bi bi-person-circle"></i> Logga in</p>
+                            <input id="usernameInput" type="text" placeholder="Användarnamn">
+                            <input id="passwordInput" type="password" placeholder="Lösenord">
+                    </div>
+                    <button class="login-btn" id="loginBtn">Logga in <i class="bi bi-box-arrow-in-right"></i></button>
+
+                    <p class="login-label">Ingen användare?<a href="#" id="createAccountLink"> Skapa en här.</a></p>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-links" id="carNav">
+                                <span class="icon"><i class="bi bi-car-front"></i></span>Uthyrning</a>
+                        </li>
+                        <li><a href="#" class="nav-links" id="accountNav">
+                                <span class="icon"><i class="bi bi-person-circle"></i></span>Mina Sidor</a>
+                        </li>
+
+                    </ul>
+                </nav>
+            </div>
+
+        </div>
+
+        <div class="ad-bar">
+            <div class="ads-container">
+                <a href="#"><img src="/Frontend/assets/pics/Slips-reklam.png"></a>
+                <a href="#"><img src="/Frontend/assets/pics/Golf-reklam.png"></a>
+            </div>
+        </div>
+
+        <div class="dyn-content" id="content">
+        </div>
+
+        <div id="bookingModal" class="booking-modal hidden">
+
+            <div class="booking-modal-content">
+                <div class="booking-modal-header">
+
+                    <h2>Boka bil</h2>
+
+                    <button id="cancelBookingBtn" class="close-btn"><i class="bi bi-x-lg"></i></button>
+
+                </div>
+
+                <div class="message-panel" id="bookingMessagePanel"></div>
+
+                <label for="fromDate"><i class="bi bi-calendar2-date"></i> Från datum</label>
+                <input type="date" id="fromDate">
+
+                <label for="toDate"><i class="bi bi-calendar2-date"></i> Till datum</label>
+                <input type="date" id="toDate">
+
+                <button id="confirmBookingBtn">Bekräfta</button>
+            </div>
+        </div>
+
+        <div id="confirmDeleteModal" class="confirm-modal hidden">
+            <div class="confirm-modal-content">
+                <div class="confirm-modal-header">
+                    <h2>Godkännande av borttagning</h2>
+                    <button id="cancelDeleteBtn" class="close-btn"><i class="bi bi-x-lg"></i></button>
+                </div>
+
+                <p id="deleteModalContent"></p>
+
+                <section class="confirm-modal-buttons">
+                    <button id="cancelDeleteBtn2" class="negative-button">Avbryt</button>
+                    <button id="confirmDeleteBtn" class="positive-button">Godkänn</button>
+                </section>
+            </div>
+        </div>
+
+        <div id="addCarModal" class="car-modal hidden">
+            <div class="car-modal-content">
+                <div class="confirm-modal-header">
+                    <h2 class="car-modal-title"></h2>
+                    <button id="cancelAddBtn" class="close-btn"><i class="bi bi-x-lg"></i></button>
+                </div>
+                <div class="modal-body">
+                
+                    <label for="nameInput" class="register-label">Namn</label>
+                    <input id="nameInput" type="text" placeholder="Ange namn...">
+
+                    <label for="modelInput" class="register-label">Modell</label>
+                    <input id="modelInput" type="text" placeholder="Ange modell...">
+
+                    <label for="feature1Input" class="register-label">Feature</label>
+                    <input id="feature1Input" type="text" placeholder="Ange en feature...">
+
+                    <label for="feature2Input" class="register-label">Feature</label>
+                    <input id="feature2Input" type="text" placeholder="Ange en feature...">
+
+                    <label for="feature3Input" class="register-label">Feature</label>
+                    <input id="feature3Input" type="text" placeholder="Ange en feature...">
+
+                    <label for="typeInput" class="register-label">Typ av bil</label>
+                    <input id="typeInput" type="text" placeholder="Ange typ av bil...">
+
+                    <label for="priceInput" class="register-label">Pris</label>
+                    <input id="priceInput" type="number" placeholder="Ange ett pris...">
+
+                    <label for="imageUpload" id="registerLabel">Bild</label>
+                    <input id="imageUpload" type="file">
+
+                </div>
+                <section class="car-modal-footer">
+                    <button class="functional-button" id="confirmAddBtn">
+                        Lägg till bil <i class="bi bi-box-arrow-in-right"></i>
+                    </button>
+                </section>
+
+            </div>
+        </div>
+
+        <div id="updateCarModal" class="car-modal hidden">
+            <div class="car-modal-content">
+                <div class="confirm-modal-header">
+                    <h2 class="car-modal-title"></h2>
+                    <button id="cancelUpdateBtn" class="close-btn"><i class="bi bi-x-lg"></i></button>
+                </div>
+                <div class="modal-body">
+                
+                    <label for="nameInput" class="register-label">Namn</label>
+                    <input id="nameInput" type="text" placeholder="Ange namn...">
+
+                    <label for="modelInput" class="register-label">Modell</label>
+                    <input id="modelInput" type="text" placeholder="Ange modell...">
+
+                    <label for="feature1Input" class="register-label">Feature</label>
+                    <input id="feature1Input" type="text" placeholder="Ange en feature...">
+
+                    <label for="feature2Input" class="register-label">Feature</label>
+                    <input id="feature2Input" type="text" placeholder="Ange en feature...">
+
+                    <label for="feature3Input" class="register-label">Feature</label>
+                    <input id="feature3Input" type="text" placeholder="Ange en feature...">
+
+                    <label for="typeInput" class="register-label">Typ av bil</label>
+                    <input id="typeInput" type="text" placeholder="Ange typ av bil...">
+
+                    <label for="priceInput" class="register-label">Pris</label>
+                    <input id="priceInput" type="number" placeholder="Ange ett pris...">
+
+                    <label for="imageUpload" class="register-label">Bild</label>
+                    <input id="imageUpload" type="file">
+
+                </div>
+                <section class="car-modal-footer">
+                    <button class="functional-button" id="confirmUpdateBtn">
+                        Uppdatera bil <i class="bi bi-box-arrow-in-right"></i>
+                    </button>
+                </section>
+
+            </div>
+        </div>
+
+        <div id="confirmModal" class="confirm-modal hidden">
+
+            <div class="confirm-modal-content">
+                <div class="confirm-modal-header">
+                    <h2 id="confirmModalTitle"></h2>
+                    <button id="cancelReturnBtn" class="close-btn"><i class="bi bi-x-lg"></i></button>
+                </div>
+
+                <p id="modalContent"></p>
+
+                <section class="confirm-modal-buttons">
+                    <button id="cancelRentalReturnBtn">Avbryt</button>
+                    <button id="confirmReturnBtn">Godkänn</button>
+                </section>
+            </div>
+        </div>
+
+        <div id="searchModal" class="search-modal hidden">
+            <div class="search-modal-content">
+                <div class="confirm-modal-header">
+                    <h2>Bokning hittad!</h2>
+
+                    <button id="closeSearchModalBtn" class="close-btn"><i class="bi bi-x-lg"></i></button>
+                </div>
+
+                <div id="searchModalBody">
+                </div>
+
+                <div class="search-modal-footer">
+                    <button id="closeSearchModalBtn2" class="standard-button">Stäng</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="updateBookingModal" class="update-modal hidden">
+            <div class="update-modal-content">
+                <div class="update-modal-header">
+                    <h2>Uppdatera bokning</h2>
+                    <button id="closeUpdateModalBtn"><i class="bi bi-x-lg"></i></button>
+                </div>
+
+                <div class="message-panel" id="updateBookingMessagePanel"></div>
+
+                <label for="updateFromDate">Från:</label>
+                <input type="date" id="updateFromDate">
+
+                <label for="updateToDate">Till:</label>
+                <input type="date" id="updateToDate">
+
+                <div class="update-modal-footer">
+                    <button id="cancelUpdateBookingBtn" class="negative-button">Avbryt</button>
+                    <button id="confirmUpdateBookingBtn" class="positive-button">Uppdatera</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="update-user-modal hidden" id="updateUserModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2>Uppdatera användare</h2>
+                    <button class="close-btn" id="closeUserModalBtn">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <label for="newEmailInput" id="registerLabel">Email</label>
+                    <input id="updateEmailInput" type="email" placeholder="Ange email...">
+
+                    <label for="newUsernameInput" id="registerLabel">Användarnamn</label>
+                    <input id="updateUsernameInput" type="text" placeholder="Ange ett användarnamn...">
+
+                    <label for="newPasswordInput" id="registerLabel">Lösenord</label>
+                    <input id="updatePasswordInput" type="password" placeholder="Ange ett lösenord...">
+
+                    <label for="newFirstNameInput" id="registerLabel">Förnamn</label>
+                    <input id="updateFirstNameInput" type="text" placeholder="Ange ett förnamn...">
+
+                    <label for="newLastNameInput" id="registerLabel">Efternamn</label>
+                    <input id="updateLastNameInput" type="text" placeholder="Ange ett efternamn...">
+
+                    <label for="newPhoneNumInput" id="registerLabel">Telefon nr</label>
+                    <input id="updatePhoneNumInput" type="text" placeholder="Ange ett telefonnummer...">
+
+                    <button class="login-btn" id="updateUserBtn">
+                        Uppdatera <i class="bi bi-box-arrow-in-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/Frontend/js/dynamicContent.js"></script>
+    <script src="/Frontend/js/login.js"></script>
+</body>
+
+
+
+</html>

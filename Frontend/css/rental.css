@@ -1,0 +1,380 @@
+#content {
+    max-width: 100%;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.cars-header {
+    padding-bottom: 15px;
+}
+
+.top-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+#sortCars {
+    width: 130px;
+    height: 25px;
+    border: none;
+    background-color: rgb(218, 218, 218);
+    padding: 2px;
+    cursor: pointer;
+}
+
+.car-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    width: 100%;
+}
+
+.car-card {
+    width: 100%;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(230px, 60%) 1fr;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    align-items: center;
+}
+
+.car-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.buttons-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.update-car-btn,
+.delete-car-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0;
+    height: 32px;
+    width: auto;
+    padding: 0 12px;
+}
+
+.delete-car-btn {
+    border: none;
+    background: transparent;
+    font-size: 30px;
+}
+
+.delete-car-btn:hover {
+    color: #dc3545;
+    cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+    .car-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+.car-modal.hidden {
+    display: none;
+}
+
+.car-modal {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.car-modal-content {
+    width: 500px;
+    background: white;
+
+    border-radius: 12px;
+    padding: 20px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.car-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#confirmAddBtn {
+    width: 100%;
+}
+
+
+.car-card:hover {
+    transform: scale(1.02);
+}
+
+.car-card-image {
+    height: auto;
+    background-color: #f5f5f5;
+}
+
+.car-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.booked-badge {
+    background-color: #dc3545;
+    color: white;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.car-card-body {
+    padding: 25px;
+}
+
+.car-card-body h2 {
+    border-bottom: solid 1px #C8D3DE;
+    padding-bottom: 5px;
+    letter-spacing: 0.8px;
+}
+
+.car-features {
+    list-style: none;
+    margin: 12px 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.car-features li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #4A5568;
+}
+
+
+.book-btn {
+    background-image: linear-gradient(to right, #3CA55C 0%, #037c3f 51%, #3CA55C 100%);
+    margin-top: 10px;
+    padding: 15px 45px;
+    text-align: center;
+    text-transform: uppercase;
+    transition: 0.5s;
+    background-size: 200% auto;
+    color: white;
+    box-shadow: 0 0 20px #eee;
+    border-radius: 10px;
+    display: block;
+    outline: none;
+    border: 1px solid #164023 ;
+    cursor: pointer;
+}
+
+.book-btn:hover {
+    background-position: right center;
+    color: #fff;
+    text-decoration: none;
+}
+
+.book-btn:active {
+    background-image: linear-gradient(to right, #236136 0%, #013f20 51%, #266b3b 100%)
+}
+
+.book-btn:focus {
+    outline: none;
+}
+
+.book-btn:focus-visible {
+    outline: 3px solid #ffffff;
+    box-shadow: 0 0 0 5px #4F7DF3;
+}
+
+.book-btn:disabled {
+    background-image: linear-gradient(to right, #696969 0%, #a0a0a0 51%, #bbbbbb 100%) ;
+    cursor: default;
+}
+
+.car-price {
+    font-weight: bold;
+}
+
+.car-type {
+    display: inline-block;
+    background-color: #ed4ab9;
+    width: auto;
+    font-size: 14px;
+    border-radius: 5px;
+    padding: 4px 14px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.loader {
+    width: 40px;
+    height: 40px;
+    border: 5px solid #ddd;
+    border-top: 5px solid #4F7DF3;
+    border-radius: 25px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.booking-modal.hidden {
+    display: none;
+}
+
+.booking-modal {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.booking-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.booking-modal-content {
+    width: 400px;
+    background: white;
+
+    border-radius: 12px;
+    padding: 20px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.booking-modal-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#fromDate.error {
+    background-color: #ffcaca;
+    animation: inputFlash 2s;
+}
+
+#toDate.error {
+    background-color: #ffcaca;
+    animation: inputFlash 2s;
+}
+
+@keyframes inputFlash {
+    0% {
+        border-color: #C8D3DE;
+    }
+
+    25% {
+        border-color: red;
+    }
+
+    50% {
+        border-color: #C8D3DE;
+    }
+
+    75% {
+        border-color: red;
+    }
+
+    100% {
+        border-color: #C8D3DE;
+    }
+}
+
+#confirmBookingBtn {
+    width: 100%;
+    background-color: #4F7DF3;
+    color: white;
+    border: none;
+    padding: 9px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+#confirmBookingBtn:hover {
+    background-color: #95b0f5;
+}
+
+#cancelBookingBtn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.booking-modal-content input {
+    border: none;
+    border-bottom: 1px solid black;
+    border-radius: 3px;
+    padding: 5px;
+}
+
+#dynMsgPanel {
+    min-width: auto;
+    max-width: 30%;
+}
+
+#toTop {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+#toTop a {
+    color: #243042;
+}
+
+#toTop a:hover {
+    color: #95b0f5
+}
+
+#toTop:focus {
+    border: #243042;
+    border-radius: 10px;
+}

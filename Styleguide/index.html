@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <title>Wigellkoncernens Styleguide</title>
+    <link rel="icon" type="image/x-icon" href="/Frontend/assets/logos/KoncernLogga.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/Styleguide/styleguide.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<header>
+    <h1>Wigellkoncernens Styleguide</h1>
+</header>
+
+<main>
+    <section class="layout-container">
+        <section class="example-card" tabindex="0">
+            <h2>Navigering</h2>
+
+            <div class="example-content">
+                <div class="nav-bar">
+                    <div class="nav-container">
+                        <nav>
+                            <ul>
+                                <li><a href="#color-scheme" class="nav-links">
+                                        <span class="icon"><i class="bi bi-palette"></i></span>Färgschema</a>
+                                </li>
+                                <li><a href="#buttons" class="nav-links" id="accountNav">
+                                        <span class="icon"><i class="bi bi-app"></i></span>Knappar</a>
+                                </li>
+                                <li><a href="#fonts" class="nav-links">
+                                        <span class="icon"><i class="bi bi-alphabet-uppercase"></i></span>Typsnitt</a>
+                                </li>
+                                <li><a href="#loading" class="nav-links">
+                                        <span class="icon"><i
+                                                class="bi bi-arrow-clockwise"></i></span>Laddningsindikator</a>
+                                </li>
+                                <li><a href="#forms" class="nav-links">
+                                        <span class="icon"><i class="bi bi-textarea-resize"></i></span>Formulär</a>
+                                </li>
+                                <li><a href="#messages" class="nav-links">
+                                        <span class="icon"><i class="bi bi-chat-left-text"></i></span>Meddelanden</a>
+                                </li>
+                                <li><a href="#panels" class="nav-links">
+                                        <span class="icon"><i class="bi bi-chat-square"></i></span>Paneler</a>
+                                </li>
+                                <li><a href="#tables" class="nav-links">
+                                        <span class="icon"><i class="bi bi-table"></i></i></span>Tabeller</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code section -->
+
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>HTML</span>
+                </div>
+
+                <pre><code>
+&lt;div class="nav-bar"&gt;
+    &lt;div class="nav-container"&gt;
+        &lt;nav&gt;
+            &lt;ul&gt;
+                &lt;li&gt;
+                    &lt;a href="#" class="nav-links"&gt;
+                        &lt;span class="icon"&gt;
+                            &lt;i class="bi bi-car-front"&gt;&lt;/i&gt; &lt;!--Välj egen icon.--&gt;
+                        &lt;/span&gt; 
+                        Uthyrning &lt;!--Välj egen titel på länk.--&gt;
+                    &lt;/a&gt;
+                &lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+            </code></pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>CSS</span>
+                </div>
+
+                <pre><code>
+.nav-bar {
+    background: #EEF3F8;
+    padding: 20px;
+    border-right: 1px solid #E5EAF1;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    width: 60%; /* Ändra till behov */
+}
+
+.nav-bar:hover {
+    scale: 1.1;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.nav-container {
+    position: sticky;
+    top: 100px;
+}
+
+.nav-bar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-bar li {
+    margin-bottom: 6px;
+}
+
+.nav-links {
+    display: flex;
+    width: 100%;
+    height: 60px;
+    align-items: center;
+
+    gap: 20px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    color: #4a5568;
+    transition: background 0.15s, color 0.15s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-links:hover {
+    background: rgba(79, 125, 243, 0.3);
+}
+
+.nav-links.active {
+    background: rgba(79, 125, 243, 0.3);
+}
+
+.nav-links .icon {
+    width: auto;
+    display: flex;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    color: #4F7DF3;
+    transition: background 0.15s;
+}
+            </code></pre>
+            </div>
+        </section>
+
+        <section class="example-card" tabindex="0" id="color-scheme">
+            <h2>Färgschema</h2>
+
+            <div class="example-content colors">
+
+                <section id="colors" class="color-section">
+
+                    <div class="color-row">
+                        <div class="dot dot-main"></div>
+                        <div class="name">Bakgrundsfärg</div>
+                        <div class="hex">#F7F9FC <br>rgb(247 249 252)</div>
+                    </div>
+
+                    <div class="color-row">
+                        <div class="dot dot-accent"></div>
+                        <div class="name">Accent färg</div>
+                        <div class="hex">#EEF3F8 <br>rgb(238 243 248)</div>
+                    </div>
+
+                    <div class="color-row">
+                        <div class="dot dot-h1"></div>
+                        <div class="name">H1 färg</div>
+                        <div class="hex">#243042 <br>rgb(36 48 66)</div>
+                    </div>
+
+                    <div class="color-row">
+                        <div class="dot dot-h2"></div>
+                        <div class="name">H2 färg</div>
+                        <div class="hex">#243042<br>rgb(36 48 66)</div>
+                    </div>
+
+                    <div class="color-row">
+                        <div class="dot dot-h3"></div>
+                        <div class="name">H3 färg</div>
+                        <div class="hex">#5D6F83<br>rgb(93 111 131)</div>
+                    </div>
+
+                    <div class="color-row">
+                        <div class="dot dot-h4"></div>
+                        <div class="name">H4 färg</div>
+                        <div class="hex">#5D6F83<br>rgb(93 111 131)</div>
+                    </div>
+
+                    <div class="color-row">
+                        <div class="dot dot-p"></div>
+                        <div class="name">Övrig text färg</div>
+                        <div class="hex">#243042<br>rgb(36 48 66)</div>
+                    </div>
+
+                    <div class="button-colors">
+                        <div class="button-color-header">
+                            <h3>Färger för knappar</h3>
+                        </div>
+
+                        <div class="color-row">
+                            <div class="dot dot-posbutton"></div>
+                            <div class="name">Positiv</div>
+                        </div>
+
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>CSS</span>
+                            </div>
+                            <pre><code>
+background-image: 
+    linear-gradient(to right, #3CA55C 0%, #037c3f 51%, #3CA55C 100%);
+border: 1px solid #164023;
+
+Hover:
+background-position: right center;
+                    </code></pre>
+                        </div>
+
+
+                        <div class="color-row">
+                            <div class="dot dot-negbutton"></div>
+                            <div class="name">Negativ</div>
+                        </div>
+
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>CSS</span>
+                            </div>
+                            <pre><code>
+background-color: #991b1b;
+border-color: #440000;
+
+Hover:
+background-color: #e05555;
+                    </code></pre>
+                        </div>
+
+                        <div class="color-row">
+                            <div class="dot dot-funcbutton"></div>
+                            <div class="name">Funktionell</div>
+                        </div>
+
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>CSS</span>
+                            </div>
+                            <pre><code>
+background-color: #4F7DF3;
+
+Hover:
+background-color: #95b0f5;
+                    </code></pre>
+                        </div>
+
+                        <div class="color-row">
+                            <div class="dot dot-standardbutton"></div>
+                            <div class="name">Standard</div>
+                        </div>
+
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>CSS</span>
+                            </div>
+                            <pre><code>
+                                
+background-color: #EEF3F8;
+border-color: #243042;
+
+Hover:
+background-color: #d6e8fa;
+                    </code></pre>
+                        </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- BUTTONS -->
+
+        <section class="example-card" tabindex="0">
+            <h2>Knappar</h2>
+            <section class="example-content">
+
+                <section id="buttons" class="button-section">
+
+                    <div class="button-card">
+                        <h3>Positiv knapp</h3>
+
+                        <div class="button-row">
+                            <button class="button positive-button">Positiv</button>
+
+                            <div class="button-details">
+                                Godkänn, spara, osv
+                            </div>
+                        </div>
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>CSS</span>
+                            </div>
+                            <pre><code>
+background-image: 
+    linear-gradient(to right, #3CA55C 0%, #037c3f 51%, #3CA55C 100%);
+width: 100px; /* Byt till önskad bredd. */
+height: 40px; /* Byt till önskad höjd. */
+text-align: center;
+text-transform: uppercase;
+transition: 0.5s;
+background-size: 200% auto;
+color: white;
+box-shadow: 0 0 20px #eee;
+border-radius: 10px;
+display: block;
+border: 1px solid #164023;
+cursor: pointer;
+
+HOVER:
+
+background-position: right center;
+color: #fff;
+text-decoration: none;
+
+ACTIVE: 
+
+background-image: 
+    linear-gradient(to right, #236136 0%, #013f20 51%, #266b3b 100%)
+                    </code></pre>
+                        </div>
+                    </div>
+
+                    <div class="button-card">
+                        <h3>Negativ knapp</h3>
+                        <div class="button-row">
+                            <button class="button negative-button">Negativ</button>
+                            <div class="button-details">Avbryt, ta bort, rensa, osv </div>
+                        </div>
+
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>CSS</span>
+                            </div>
+                            <pre><code>
+background-color: #991b1b;
+width: 100px; /* Byt till önskad bredd. */
+height: 40px; /* Byt till önskad höjd. */
+text-transform: uppercase;
+color: white;
+box-shadow: 0 0 20px #eee;
+border-radius: 10px;
+display: block;
+border: 1px solid #440000;
+cursor: pointer;
+
+HOVER:
+
+background-color: #e05555;
+                    </code></pre>
+                        </div>
+                    </div>
+                    <div class="button-card">
+                        <h3>Funktionell knapp</h3>
+                        <div class="button-row">
+                            <button class="button functional-button">Funktionell</button>
+                            <div class="button-details">Skriv ut, kopiera, osv</div>
+                        </div>
+
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>CSS</span>
+                            </div>
+                            <pre><code>
+background-color: #4F7DF3;
+color: white;
+border: none;
+padding: 9px;
+border-radius: 10px;
+font-size: 13px;
+cursor: pointer;
+text-transform: uppercase;
+
+HOVER:
+background-color: #95b0f5;   
+                    </code></pre>
+                        </div>
+                    </div>
+                    <div class="button-card">
+                        <h3>Standard knapp</h3>
+                        <div class="button-row">
+                            <button class="button standard-button">Standard</button>
+                            <div class="button-details">Allmänna knappar</div>
+                        </div>
+
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>CSS</span>
+                            </div>
+                            <pre><code>
+background-color: #EEF3F8;
+border-color: #243042;
+text-align: center;
+text-transform: uppercase;
+background-size: 200% auto;
+color: #243042;
+box-shadow: 0 0 20px #eee;
+border-radius: 10px;
+display: block;
+cursor: pointer; 
+
+HOVER:
+
+background-color: #d6e8fa;
+                    </code></pre>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </section>
+        <section class="example-card" tabindex="0" id="color-scheme">
+            <h2>Färgschema</h2>
+
+            <div class="example-content font">
+
+                <section class="font-section">
+                    <h2>Typsnitt</h2>
+                    <p>Tillåtna typsnitt för rubriker och brödtext.
+                        Kopiera och klistra in kodsnuttar för enkel användning av rätt typsnitt, storlek, osv.
+                    </p>
+
+                    <div class="font-row">
+                        <div class="text font-h1">H1</div>
+                        <div class="font-name">
+                            font-family: Arial, sans-serif;
+                            color: #243042;
+                            font-weight: bold;
+                            text-transform: uppercase;
+                            letter-spacing: 0.06em;
+                            font-size: 18px; </div>
+                        <div class="font-example-h1">Rubrik 1</div>
+                    </div>
+
+                    <div class="font-row">
+                        <div class="text font-h2">H2</div>
+                        <div class="font-name">
+                            font-family: Arial, sans-serif;
+                            color: #243042;
+                            font-weight: bold;
+                            text-transform: uppercase;
+                            letter-spacing: 0.04em;
+                            font-size: 16px;</div>
+                        <div class="font-example-h2">Rubrik 2</div>
+                    </div>
+
+                    <div class="font-row">
+                        <div class="text font-h3">H3</div>
+                        <div class="font-name">font-family: Arial, sans-serif;
+                            font-size: 14px;
+                            font-weight: 500;
+                            color: #5D6F83;
+                            font-weight: bold;
+                            text-transform: uppercase;
+                            letter-spacing: 0.08em;</div>
+                        <div class="font-example-h3">Rubrik 3</div>
+                    </div>
+
+                    <div class="font-row">
+                        <div class="text font-h4">H4</div>
+                        <div class="font-name">font-family: Arial, sans-serif;
+                            Sans', Arial, sans-serif;
+                            font-size: 14px;
+                            font-weight: 500;
+                            color: #5D6F83;
+                            text-transform: uppercase;;</div>
+                        <div class="font-example-h4">Rubrik 4</div>
+                    </div>
+
+                    <div class="font-row">
+                        <div class="text font-p">Brödtext</div>
+                        <div class="font-name">
+                            font-family: Arial, sans-serif;
+                            font-size: 14px;
+                            letter-spacing: 0.03em;
+                            color: #243042;</div>
+                        <div class="font-example-p">Lorem ipsum dolor sit amet</div>
+                    </div>
+                </section>
+            </div>
+
+        </section>
+
+        <section class="example-card" tabindex="0" id="loading">
+            <h2>Laddningsindikator</h2>
+
+            <div class="example-content loading">
+                <section id="loading" class="loading-section">
+                    <p>En enklare laddningsindikator med animation. Storlek får ändras beroende på anvädningsområde.</p>
+
+                    <div class="loader"></div>
+
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span>HTML</span>
+                        </div>
+                        <pre><code>
+&lt;div class="loader"&gt;&lt;/div&gt;
+                    </code></pre>
+                    </div>
+
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span>CSS</span>
+                        </div>
+                        <pre><code>
+.loader {
+    width: 40px; 
+    height: 40px;
+    border: 5px solid #ddd;
+    border-top: 5px solid #4F7DF3;
+    border-radius: 25px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+/* ANIMATION */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+                    </code></pre>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="example-card" tabindex="0" id="forms">
+            <h2>Formulär</h2>
+
+            <div class="example-content forms">
+
+                <section class="forms-section">
+                    <p>Exempel på formulär för skapning av ny användare.
+                        Byt ut h2, labels, placeholders och allt annat som rör textfälten för egen användning.
+                    </p>
+
+                    <div class="form">
+                        <div class="form-header">
+                            <h2>Skapa konto</h2>
+                        </div>
+
+                        <div class="form-body">
+                            <label for="newEmailInput" class="register-label">Email</label>
+                            <input id="newEmailInput" type="email" placeholder="Ange email...">
+
+                            <label for="newUsernameInput" class="register-label">Användarnamn</label>
+                            <input id="newUsernameInput" type="text" placeholder="Ange ett användarnamn...">
+
+                            <label for="newPasswordInput" class="register-label">Lösenord</label>
+                            <input id="newPasswordInput" type="password" placeholder="Ange ett lösenord...">
+
+                            <label for="newFirstNameInput" class="register-label">Förnamn</label>
+                            <input id="newFirstNameInput" type="text" placeholder="Ange ett förnamn...">
+
+                            <label for="newLastNameInput" class="register-label">Efternamn</label>
+                            <input id="newLastNameInput" type="text" placeholder="Ange ett efternamn...">
+
+                            <label for="newPhoneNumInput" class="register-label">Telefon nr</label>
+                            <input id="newPhoneNumInput" type="text" placeholder="Ange ett telefonnummer...">
+
+                            <button class="functional-button" id="createAccountBtn">
+                                Skapa konto <i class="bi bi-box-arrow-in-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span>HTML</span>
+                        </div>
+                        <pre><code>
+&lt;div class="form"&gt;
+    &lt;div class="form-header"&gt;
+        &lt;h2&gt;Skapa konto&lt;/h2&gt;
+    &lt;/div&gt;
+
+    &lt;div class="form-body"&gt;
+        &lt;label for="newEmailInput" class="register-label"&gt;Email&lt;/label&gt;
+        &lt;input id="newEmailInput" type="email" placeholder="Ange email..."&gt;
+
+        &lt;label for="newUsernameInput" class="register-label"&gt;Användarnamn&lt;/label&gt;
+        &lt;input id="newUsernameInput" type="text" placeholder="Ange ett användarnamn..."&gt;
+
+        &lt;label for="newPasswordInput" class="register-label"&gt;Lösenord&lt;/label&gt;
+        &lt;input id="newPasswordInput" type="password" placeholder="Ange ett lösenord..."&gt;
+
+        &lt;label for="newFirstNameInput" class="register-label"&gt;Förnamn&lt;/label&gt;
+        &lt;input id="newFirstNameInput" type="text" placeholder="Ange ett förnamn..."&gt;
+
+        &lt;label for="newLastNameInput" class="register-label"&gt;Efternamn&lt;/label&gt;
+        &lt;input id="newLastNameInput" type="text" placeholder="Ange ett efternamn..."&gt;
+
+        &lt;label for="newPhoneNumInput" class="register-label"&gt;Telefon nr&lt;/label&gt;
+        &lt;input id="newPhoneNumInput" type="text" placeholder="Ange ett telefonnummer..."&gt;
+
+        &lt;button class="functional-button" class="register-label"&gt;
+            Skapa konto &lt;i class="bi bi-box-arrow-in-right"&gt;&lt;/i&gt;
+        &lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+                    </code></pre>
+                    </div>
+
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span>CSS</span>
+                        </div>
+                        <pre><code>
+.form {
+    width: 400px;
+    background: white;
+
+    border-radius: 12px;
+    padding: 20px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-body input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #C8D3DE;
+}
+
+.form-body label {
+    text-align: left;
+    width: 100%;
+}
+
+.close-btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.close-btn:hover {
+    color: #e05555;
+}
+
+#registerLabel {
+    font-size: 14px;
+    color: #243042;
+    padding-left: 2px;
+    font-weight: 500;
+}
+
+#createAccountBtn {
+    width: 100%;
+    padding: 9px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+                    </code></pre>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="example-card" tabindex="0" id="messages">
+            <h2>Meddelanden</h2>
+
+            <div class="example-content messages">
+
+                <section class="message-section">
+                    <p>Olika meddelanden som visas beroende på innehåll. Ska dyka upp när något inträffar.</p>
+
+                    <div class="message-row">
+                        <div class="message-label">Success</div>
+                        <div class="message success">Sparningen lyckades!</div>
+                    </div>
+
+                    <div class="message-row">
+                        <div class="message-label">Error</div>
+                        <div class="message error">Något gick fel, försök igen.</div>
+                    </div>
+
+                    <div class="message-row">
+                        <div class="message-label">Warning</div>
+                        <div class="message warning">Varning: Kontrollera dina uppgifter.</div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>HTML</span>
+                </div>
+                <pre><code>
+&lt;div class="message success">Sparningen lyckades!&lt;/div&gt; &lt;!--Ändra success till Warning eller Error för olika typer.--&gt;
+                    </code></pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>CSS</span>
+                </div>
+                <pre><code>
+.message {
+    width: 300px;
+    display: block;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    animation: messagePanelSlide 0.2s;
+}
+
+.message-label {
+    flex: 1;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.success {
+    background-color: #d1faed;
+    color: #065f46;
+    border: 1px solid #34d399;
+}
+
+.error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #f87171;
+}
+
+.warning {
+    background-color: #ffedd5;
+    color: #9a3412;
+    border: 1px solid #fb923c;
+}
+
+@keyframes messagePanelSlide {
+    0% {
+        transform: translateX(50%);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+                    </code></pre>
+            </div>
+        </section>
+        </div>
+
+        <section class="example-card" tabindex="0" id="panels">
+            <h2>Paneler</h2>
+
+            <div class="example-content panels">
+
+                <section class="panels-section">
+
+                    <p>Olika typer av paneler beroende på information som ska visas.
+                        En titel som anges i h3, med korrekt symbol innan text, och en längre brödtext under
+                        med mer detaljerad information.</p>
+
+                    <div class="panel panel-positive">
+                        <h3>✔ Positiv panel</h3>
+                        <p>Exempel: Ditt konto har skapats och är nu aktivt. </p>
+                    </div>
+
+                    <div class="panel panel-negative">
+                        <h3>✖ Negativ panel</h3>
+                        <p>Exempel: Ett fel inträffade vid skapande av konto. Försök igen senare.</p>
+                    </div>
+
+                    <div class="panel panel-neutral">
+                        <h3>ⓘ Neutral panel</h3>
+                        <p>Exempel: Du kan uppdatera dina uppgifter under inställningar.</p>
+                    </div>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span>HTML</span>
+                        </div>
+                        <pre><code>
+&lt;div class="panel panel-positive"&gt; &lt;!-- Ändra "positive" till negative eller neutral utefter behov. --&gt;
+    &lt;h3>✔ Positiv panel&lt;/h3&gt;
+    &lt;p>Exempel: Ditt konto har skapats och är nu aktivt.&lt;/p&gt;        
+&lt;/div&gt;
+                    </code></pre>
+                    </div>
+
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span>CSS</span>
+                        </div>
+                        <pre><code>
+..panel {
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #3A2C26;
+    margin-bottom: 15px;
+    color: #F5EFE6;
+    background-color: #F5EFE6;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.panel p {
+    margin: 0;
+    border: none;
+    padding: 0;
+    font-size: 12px;
+    color: #3A2C25
+}
+
+.panel h3 {
+    margin-top: 0;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.panel-positive {
+    border-left: 8px solid #065f46;
+}
+
+.panel-positive h3 {
+    color: #065f46;
+}
+
+.panel-negative {
+    border-left: 8px solid #991b1b;
+}
+
+.panel-negative h3 {
+    color: #991b1b;
+}
+
+.panel-neutral {
+    border-left: 8px solid #5a5959;
+}
+
+.panel-neutral h3 {
+    color: #5a5959;
+}
+                    </code></pre>
+                    </div>
+                </section>
+
+
+            </div>
+        </section>
+
+        <section class="example-card" tabindex="0" id="tables">
+            <h2>Tabeller</h2>
+
+            <div class="example-content tables">
+                <section class="table-section">
+                    <p>En tabell med många kolumner och en längre lista.</p>
+
+                    <div class="wide-table">
+                        <h3>Flera kolumner</h3>
+                        <table>
+                            <tr>
+                                <th>Kolumn 1</th>
+                                <th>Kolumn 2</th>
+                                <th>Kolumn 3</th>
+                                <th>Kolumn 4</th>
+                                <th>Kolumn 5</th>
+                            </tr>
+                            <tr>
+                                <td>Data 1</td>
+                                <td>Data 2</td>
+                                <td>Data 3</td>
+                                <td>Data 4</td>
+                                <td>Data 5</td>
+                            </tr>
+                            <tr>
+                                <td>Data 1</td>
+                                <td>Data 2</td>
+                                <td>Data 3</td>
+                                <td>Data 4</td>
+                                <td>Data 5</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="long-table">
+                        <h3>Längre lista</h3>
+                        <table>
+                            <tr>
+                                <th>Kolumn 1</th>
+                                <th>Kolumn 2</th>
+                            </tr>
+                            <tr>
+                                <td>Förnamn</td>
+                                <td>Efternamn</td>
+                            </tr>
+                            <tr>
+                                <td>Förnamn</td>
+                                <td>Efternamn</td>
+                            </tr>
+                            <tr>
+                                <td>Förnamn</td>
+                                <td>Efternamn</td>
+                            </tr>
+                            <tr>
+                                <td>Förnamn</td>
+                                <td>Efternamn</td>
+                            </tr>
+                            <tr>
+                                <td>Förnamn</td>
+                                <td>Efternamn</td>
+                            </tr>
+                            <tr>
+                                <td>Förnamn</td>
+                                <td>Efternamn</td>
+                            </tr>
+                        </table>
+
+                    </div>
+
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span>CSS</span>
+                        </div>
+                        <pre><code>
+table {
+    min-width: 100%;
+    width: max-content;
+    border-collapse: collapse;
+}
+
+table th {
+    background-color: #0E41C4;
+    color: #F5EFE6;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    position: sticky;
+    top: 0;
+}
+
+table th:hover {
+    background-color: #4F7DF3;
+}
+
+table th, td {
+    padding: 10px;
+    text-align: center;
+    border: 2px solid black;
+}
+                    </code></pre>
+                    </div>
+            </div>
+
+
+
+        </section>
+    </section>
+
+    </section>
+
+</main>
